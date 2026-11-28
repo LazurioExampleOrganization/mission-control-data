@@ -8,9 +8,12 @@ It is a `repository-db` v3 data repository on branch `v3`, mounted in the
 Organization root at `mission-control/db/` inside the Mission Control app
 checkout. The app code is the Organization's copy of the Lazurio Marketplace
 template [LazurioTemplates/mission-control](https://github.com/LazurioTemplates/mission-control)
-(release 4.3.0, in `LazurioExampleOrganization/mission-control`); this
-repository holds only the Organization's data and the control plane taken
-from that release's `templates/data-repo/`.
+(release 4.2.1 on its `main`; the take of 4.3.0 is
+LazurioExampleOrganization/mission-control#11, which follows this data
+repository's control plane of 4.3.0). This repository holds only the
+Organization's data and the control plane taken from the release's
+`templates/data-repo/`: since 2026-11-28 that of 4.3.0, which the App's
+4.2.1 accepts too (`revision` is optional).
 
 | Path | Holds |
 |---|---|
