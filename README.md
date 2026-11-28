@@ -8,7 +8,7 @@ It is a `repository-db` v3 data repository on branch `v3`, mounted in the
 Organization root at `mission-control/db/` inside the Mission Control app
 checkout. The app code is the Organization's copy of the Lazurio Marketplace
 template [LazurioTemplates/mission-control](https://github.com/LazurioTemplates/mission-control)
-(release 4.1.2, in `LazurioExampleOrganization/mission-control`); this
+(release 4.3.0, in `LazurioExampleOrganization/mission-control`); this
 repository holds only the Organization's data and the control plane taken
 from that release's `templates/data-repo/`.
 
@@ -57,6 +57,30 @@ Changing the frozen history on purpose is a new freeze
 (`bun scripts/validate.ts --freeze-history`) on an Operator's instruction, in
 a pull request of its own that says why; the change of `history.lock.json` is
 what that pull request's review checks.
+
+## Mission Control 4.3.0 (2026-11-28)
+
+The control plane takes the generated schemas and the check bundle of Mission
+Control 4.3.0 (`templates/data-repo/` of the tag `v4.3.0`, commit
+`5d9db52ca6bb3ba6aa74cea31e185207205396d5`): `schemas/plan.schema.json`,
+`schemas/roadmap.schema.json` and `scripts/mission-control-check.js`. They
+accept a plan's and a roadmap's top-level `revision`, the new value 4.3.0
+stores on every write. `scripts/validate.ts`, `config.schema.json` and
+`history.schema.json` are the same as in 4.1.2. The records did not change:
+this data validates unchanged with the new check.
+
+This change comes **before** any writer runs 4.3.0
+(LazurioExampleOrganization/mission-control#11): the previous check refuses a
+record with `revision`, so a 4.3.0 App's publication would stop on
+`validation_failed`. Writers that still run 4.2.x keep working with it,
+because `revision` is optional. Plans and roadmaps are flat records, so two
+concurrent saves of the same record stop on a publish conflict on `/revision`
+(Lazurio/repository-db#47); saves of different records are not affected.
+
+**Rollback:** this control plane stays when the App goes back to 4.2.x: it
+accepts records with and without `revision`. Revert it only while no record
+carries `revision` yet; once a 4.3.0 writer has published, the previous check
+would refuse that data.
 
 ## Mission Control 4.1.2 (2026-11-11)
 
