@@ -40,7 +40,7 @@ owner: lazurio-bob
 planning_target:
   scope: lazurio-example-organization
   todo_tasks_path: data/mission-control/TODO.tasks.json
-priority: low
+priority: medium
 priority_rank: 100
 proposed_tasks:
   - acceptance_criteria:
@@ -53,7 +53,7 @@ proposed_tasks:
       - EX-0016
       - time-tracker
     title: Deliver the Time Tracker first version
-revision: bd3232f2-0526-4d3d-9dca-0824132a5921
+revision: 7ee6487f-c00c-4545-bc74-fbdda4e413bc
 risk_notes:
   - The current gateway does not forward appAccess identity; production APIs must fail closed. See Lazurio/LazurioPlatform#474.
   - All Environment operators can access the mounted data; record-level restrictions protect app-only visitors.
